@@ -136,6 +136,16 @@
 .prose details[open] > summary { border-bottom: 1px solid var(--rule); }
 .prose details > pre, .prose details .code-wrap > pre { margin: 0; border: 0; }
 
+/* collapsible text: <details class="text"><summary>…</summary>…markdown…</details> - optional explanations and
+   worked examples. padded, text at --measure, the edit icon instead of the console; code blocks inside keep their
+   frame, a nested code <details> stays as it is */
+.prose details.text > summary::after { -webkit-mask-image: var(--icon-edit); mask-image: var(--icon-edit); }
+.prose details.text > :not(summary) { margin-inline: 1rem; max-width: var(--measure); }
+.prose details.text > :is(pre, .code-wrap, details, figure, table) { max-width: none; }
+.prose details.text > summary + * { margin-top: 1rem; }
+.prose details.text > pre, .prose details.text > .code-wrap > pre { border: 1px solid var(--rule); }
+.prose details.text > pre, .prose details.text > .code-wrap { margin-bottom: 1.1rem; }
+
 /* copy button, top right of a code block: <div class="code-wrap"><pre>…</pre><button class="copy"></div>
    (added by the page's script) */
 .code-wrap { position: relative; }

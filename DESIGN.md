@@ -27,7 +27,7 @@ the look of paskvil.com, its wiki and its apps - read this before building a pag
 | `--mono`, `--sans` | font stacks | see above |
 | `--measure` | `68ch` | max line length of running text |
 | `--gap` | fluid 1.25-2.5rem | page gutter |
-| `--icon-copy`, `--icon-check`, `--icon-console` | SVG data URLs | use as `mask`, painted with `background: var(--…)` |
+| `--icon-copy`, `--icon-check`, `--icon-console`, `--icon-edit` | SVG data URLs | use as `mask`, painted with `background: var(--…)` |
 
 use the tokens, not their values. text sizes are rem, 0.75-1.1875rem in body copy, mono UI text is usually `0.8125rem`
 
@@ -67,6 +67,7 @@ a content site takes all of them. a full screen app takes `fonts.css` + `tokens.
 - below 52rem the site map folds into its `<details>` under the masthead. `site.js` keeps it closed there and open on wide screens
 - in `.prose`, text keeps `--measure` while `pre`, `details`, `figure` and `.code-wrap` take the full column. to let another element go wide, override it: `.prose > my-demo { max-width: 50rem }`
 - collapsible code: `<details><summary>label</summary><pre>…</pre></details>` - for long, optional listings (full config files, alternative setups) so the page stays readable. in markdown, leave a blank line after `<summary>…</summary>` so the code block inside is still parsed
+- collapsible text: `<details class="text"><summary>label</summary>…</details>` - for optional reading in running text (a derivation, a worked example), so a reader who's just refreshing can skip it. padded, text keeps `--measure`, the edit icon instead of the console one. any markdown works inside (same blank line rule), code blocks keep their frame, and a collapsible code block can sit inside it
 - `site.js` adds the copy buttons (wraps each `pre` in `.code-wrap` with a `button.copy`) and the `#` heading links (`a.heading-link` on the `h1` and every `.prose` heading with an id). which code blocks get a button: `data-copy` on the script tag, default `.prose pre`
 - the `#` links come from the script on purpose - in the HTML they'd end up in generated tables of contents and search indexes
 - `figure.pair` puts images in a row

@@ -7,7 +7,7 @@ design system of [paskvil.com](https://www.paskvil.com) - tokens, self-hosted fo
 with npm, pinned to a release tag:
 
 ```sh
-npm i "github:Paskvil/paskvil-design#semver:^1.1.0"
+npm i "github:Paskvil/paskvil-design#semver:^1.2.0"
 ```
 
 then copy `node_modules/paskvil-design/{*.css,*.js,fonts}` into the built site and link the layers you need, in this order:
